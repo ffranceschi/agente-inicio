@@ -4,7 +4,7 @@
 
 ReAct é um padrão onde o modelo intercala **raciocínio explícito** (pensar sobre o problema) com **ações** (chamar ferramentas) e **observações** (o resultado dessas ações), repetindo esse ciclo até chegar numa resposta final.
 
-Este exemplo reaproveita as mesmas ferramentas do estágio 2 (`calculadora`, `hora_atual`), mas ativa o *thinking* do Claude e imprime cada bloco de raciocínio no terminal antes de cada ação — para deixar visível o ciclo Reason → Act → Observe.
+Este exemplo reaproveita as mesmas ferramentas do estágio 2 (`calculadora`, `hora_atual`), mas pede um resumo legível do raciocínio do Claude e imprime cada bloco antes de cada ação — para deixar visível o ciclo Reason → Act → Observe.
 
 ## Rodando
 
