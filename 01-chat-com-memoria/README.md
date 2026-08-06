@@ -22,7 +22,9 @@ Você: qual é o meu nome?
 Claude: Seu nome é Ana.
 ```
 
-Se você comentar a última linha do loop (a que adiciona a resposta em `messages`), o Claude vai "esquecer" o nome no turno seguinte — é uma boa forma de ver a memória "quebrando" na prática.
+Comentar a última linha do loop (a que adiciona a resposta em `messages`) não é suficiente para "quebrar" a memória: cada turno do usuário continua se acumulando em `messages`, e a API funde mensagens consecutivas do mesmo papel em um único turno — então "Ana" continua no contexto e o Claude ainda responde certo.
+
+Para ver a memória quebrar de verdade, altere temporariamente a chamada `client.messages.create(...)` para enviar só o turno atual em vez do histórico completo — troque `messages=messages` por `messages=[{"role": "user", "content": user_input}]` dentro do loop. Agora nada do histórico é reenviado, e no turno seguinte o Claude genuinamente esqueceu "Ana". Depois de testar, desfaça a mudança (volte para `messages=messages`) para restaurar a memória.
 
 ## O que observar no código
 

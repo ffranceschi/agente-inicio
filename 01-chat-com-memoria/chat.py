@@ -31,13 +31,13 @@ while True:
 
     response = client.messages.create(
         model=MODEL,
-        max_tokens=1024,
+        max_tokens=4096,
         messages=messages,
     )
 
     assistant_text = "".join(
         block.text for block in response.content if block.type == "text"
-    )
+    ) or "(sem texto na resposta)"
     print(f"Claude: {assistant_text}\n")
 
     messages.append({"role": "assistant", "content": response.content})

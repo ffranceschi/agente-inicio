@@ -31,6 +31,6 @@ Claude: Faltam ... dias, multiplicado por 3 dá ...
 
 ## O que observar no código
 
-- `thinking={"type": "adaptive", "display": "summarized"}` liga o raciocínio do modelo e pede um resumo legível dele.
+- No `claude-sonnet-5`, o raciocínio (*thinking*) já roda por padrão mesmo sem esse parâmetro. O que `display: "summarized"` realmente faz é pedir um resumo legível desse raciocínio, em vez de deixá-lo oculto.
 - Cada resposta pode conter um bloco `thinking` (o raciocínio) e depois um ou mais blocos `tool_use` (as ações) — o código percorre `response.content` tratando cada tipo.
-- Compare com o `agent.py` do estágio 2: a estrutura do loop é quase idêntica — a diferença é só a linha de `thinking` e o print do raciocínio.
+- Compare com o `agent.py` do estágio 2: lá o raciocínio é desligado explicitamente (`thinking={"type": "disabled"}`); aqui ele é ligado com um resumo visível. A estrutura do loop é quase idêntica — a diferença real é "desligado" vs. "ligado e visível", não "silencioso vs. mencionado".

@@ -50,10 +50,15 @@ TOOLS = [
 
 
 def calculadora(expressao: str) -> str:
+    if len(expressao) > 100:
+        return "Erro: expressão muito longa."
     caracteres_permitidos = set("0123456789+-*/(). ")
     if not set(expressao) <= caracteres_permitidos:
         return f"Erro: expressão contém caracteres não permitidos: {expressao!r}"
     try:
+        # eval() aqui é seguro o bastante para um exemplo local e didático (o
+        # allowlist de caracteres bloqueia qualquer coisa que não seja número
+        # ou operador), mas nunca use eval() com entrada de terceiros em produção.
         resultado = eval(expressao, {"__builtins__": {}}, {})
     except Exception as exc:
         return f"Erro ao avaliar '{expressao}': {exc}"
@@ -66,7 +71,7 @@ def hora_atual() -> str:
 
 def executar_ferramenta(nome: str, entrada: dict) -> str:
     if nome == "calculadora":
-        return calculadora(entrada["expressao"])
+        return calculadora(entrada.get("expressao", ""))
     if nome == "hora_atual":
         return hora_atual()
     return f"Erro: ferramenta desconhecida '{nome}'"
@@ -78,7 +83,8 @@ def rodar_agente(pergunta: str) -> str:
     while True:
         response = client.messages.create(
             model=MODEL,
-            max_tokens=1024,
+            max_tokens=4096,
+            thinking={"type": "disabled"},
             tools=TOOLS,
             messages=messages,
         )
@@ -88,7 +94,7 @@ def rodar_agente(pergunta: str) -> str:
         if response.stop_reason != "tool_use":
             return "".join(
                 block.text for block in response.content if block.type == "text"
-            )
+            ) or "(sem texto na resposta)"
 
         tool_results = []
         for block in response.content:
